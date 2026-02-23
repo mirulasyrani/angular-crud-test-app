@@ -1,0 +1,85 @@
+<div class="dashboard-container">
+  <h1 class="page-title">
+    <mat-icon>dashboard</mat-icon>
+    Dashboard
+  </h1>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card blue">
+      <mat-card-content>
+        <div class="stat-icon"><mat-icon>inventory_2</mat-icon></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalProducts }}</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card green">
+      <mat-card-content>
+        <div class="stat-icon"><mat-icon>category</mat-icon></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalCategories }}</div>
+          <div class="stat-label">Categories</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card orange">
+      <mat-card-content>
+        <div class="stat-icon"><mat-icon>warning</mat-icon></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ lowStock.length }}</div>
+          <div class="stat-label">Low Stock Items</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card purple">
+      <mat-card-content>
+        <div class="stat-icon"><mat-icon>attach_money</mat-icon></div>
+        <div class="stat-info">
+          <div class="stat-value">RM {{ totalValue | number:'1.2-2' }}</div>
+          <div class="stat-label">Total Inventory Value</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="action-row">
+    <a mat-raised-button color="primary" routerLink="/products">
+      <mat-icon>inventory_2</mat-icon> Manage Products
+    </a>
+    <a mat-stroked-button color="primary" routerLink="/categories">
+      <mat-icon>category</mat-icon> Manage Categories
+    </a>
+  </div>
+
+  @if (lowStock.length > 0) {
+    <mat-card class="low-stock-card">
+      <mat-card-header>
+        <mat-card-title>Low Stock Alert</mat-card-title>
+        <mat-card-subtitle>Items with quantity &le; 10</mat-card-subtitle>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content>
+        <table class="alert-table">
+          <thead>
+            <tr><th>SKU</th><th>Product</th><th>Category</th><th>Qty</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            @for (p of lowStock; track p.id) {
+              <tr>
+                <td>{{ p.sku }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.categoryName }}</td>
+                <td><strong>{{ p.quantity }}</strong></td>
+                <td>RM {{ p.price | number:'1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

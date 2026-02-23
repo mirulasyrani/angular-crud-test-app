@@ -1,0 +1,101 @@
+.product-list-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: #3f51b5;
+}
+
+/* Filters */
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.search-field {
+  flex: 1 1 240px;
+}
+
+.category-field {
+  flex: 0 1 200px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Table */
+.table-card {
+  overflow: hidden;
+}
+
+.product-table {
+  width: 100%;
+}
+
+.sku-badge {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.82rem;
+  background: #e8eaf6;
+  color: #283593;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* Stock chips */
+.stock-primary {
+  background: #c8e6c9 !important;
+  color: #1b5e20 !important;
+}
+
+.stock-accent {
+  background: #fff3e0 !important;
+  color: #e65100 !important;
+}
+
+.stock-warn {
+  background: #ffcdd2 !important;
+  color: #b71c1c !important;
+}
+
+/* Actions */
+.mat-column-actions {
+  width: 140px;
+  text-align: center;
+}
+
+.mat-column-price,
+.mat-column-quantity {
+  text-align: right;
+}
+
+/* Empty state */
+.no-data {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: #9e9e9e;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    display: block;
+    margin: 0 auto 8px;
+  }
+}

@@ -1,0 +1,79 @@
+# ──────────────────────────────────────────────────────────
+# docker-compose.yml — Full-stack Inventory Management
+# Services: MySQL, Spring Boot API, Angular frontend, Elasticsearch
+# ──────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+  # ── MySQL database ──────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: inventory-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: inventory_db
+      MYSQL_USER: inventory
+      MYSQL_PASSWORD: inventory123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - inventory-net
+
+  # ── Spring Boot backend ─────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: inventory-api
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/inventory_db?useSSL=false&allowPublicKeyRetrieval=true
+      MYSQL_USER: inventory
+      MYSQL_PASSWORD: inventory123
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - inventory-net
+
+  # ── Angular frontend (Nginx) ────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: inventory-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - inventory-net
+
+  # ── Elasticsearch (optional — for python scripts) ───────
+  elasticsearch:
+    image: elasticsearch:8.12.2
+    container_name: inventory-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms256m -Xmx256m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - inventory-net
+
+volumes:
+  mysql-data:
+  es-data:
+
+networks:
+  inventory-net:
+    driver: bridge

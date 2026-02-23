@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>
+  <mat-icon>info</mat-icon>
+  Product Details
+</h2>
+
+<mat-dialog-content class="detail-content">
+  <div class="detail-grid">
+    <div class="detail-row">
+      <span class="label">Name</span>
+      <span class="value">{{ data.product.name }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">SKU</span>
+      <span class="value sku-badge">{{ data.product.sku }}</span>
+    </div>
+    <mat-divider></mat-divider>
+    <div class="detail-row">
+      <span class="label">Description</span>
+      <span class="value">{{ data.product.description }}</span>
+    </div>
+    <mat-divider></mat-divider>
+    <div class="detail-row">
+      <span class="label">Category</span>
+      <span class="value">{{ data.product.categoryName }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Price</span>
+      <span class="value price">RM {{ data.product.price | number:'1.2-2' }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Quantity</span>
+      <span class="value">{{ data.product.quantity }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="label">Stock Status</span>
+      <span class="value" [class]="'stock-' + getStockClass(data.product.quantity)">
+        {{ getStockLabel(data.product.quantity) }}
+      </span>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Close</button>
+</mat-dialog-actions>

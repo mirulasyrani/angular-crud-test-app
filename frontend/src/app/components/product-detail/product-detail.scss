@@ -1,0 +1,71 @@
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  mat-icon {
+    color: #3f51b5;
+  }
+}
+
+.detail-content {
+  min-width: 400px;
+}
+
+.detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  .label {
+    font-weight: 600;
+    color: #616161;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    min-width: 120px;
+  }
+
+  .value {
+    font-size: 1rem;
+    text-align: right;
+    flex: 1;
+  }
+
+  .price {
+    color: #1b5e20;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .sku-badge {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+    background: #e8eaf6;
+    color: #283593;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+}
+
+.stock-ok {
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.stock-accent {
+  color: #e65100;
+  font-weight: 600;
+}
+
+.stock-warn {
+  color: #b71c1c;
+  font-weight: 600;
+}

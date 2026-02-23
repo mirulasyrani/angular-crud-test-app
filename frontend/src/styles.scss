@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+
+/* Angular Material M3 theme */
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary:    mat.$azure-palette,
+      tertiary:   mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+/* Global resets */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  background: #f5f6fa;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c5cae9; border-radius: 3px; }

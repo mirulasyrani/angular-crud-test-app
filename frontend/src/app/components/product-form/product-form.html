@@ -1,0 +1,81 @@
+<h2 mat-dialog-title>
+  <mat-icon>{{ isEdit ? 'edit' : 'add_circle' }}</mat-icon>
+  {{ isEdit ? 'Edit Product' : 'Add New Product' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="product-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Product Name</mat-label>
+      <input matInput formControlName="name" placeholder="e.g. Wireless Mouse">
+      @if (f['name'].hasError('required') && f['name'].touched) {
+        <mat-error>Name is required</mat-error>
+      }
+      @if (f['name'].hasError('minlength')) {
+        <mat-error>Minimum 2 characters</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>SKU</mat-label>
+      <input matInput formControlName="sku" placeholder="e.g. WM-001">
+      @if (f['sku'].hasError('required') && f['sku'].touched) {
+        <mat-error>SKU is required</mat-error>
+      }
+      @if (f['sku'].hasError('pattern')) {
+        <mat-error>Format: XX-000 (2-5 uppercase letters, dash, 3-6 digits)</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="Product description…"></textarea>
+      @if (f['description'].hasError('required') && f['description'].touched) {
+        <mat-error>Description is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="categoryId">
+        @for (cat of data.categories; track cat.id) {
+          <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+        }
+      </mat-select>
+      @if (f['categoryId'].hasError('required') && f['categoryId'].touched) {
+        <mat-error>Category is required</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Price (RM)</mat-label>
+        <input matInput type="number" formControlName="price" placeholder="0.00">
+        @if (f['price'].hasError('min')) {
+          <mat-error>Min RM 0.01</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Quantity</mat-label>
+        <input matInput type="number" formControlName="quantity" placeholder="0">
+        @if (f['quantity'].hasError('min')) {
+          <mat-error>Cannot be negative</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Image URL (optional)</mat-label>
+      <input matInput formControlName="imageUrl" placeholder="https://…">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="submit()" [disabled]="form.invalid">
+    <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+    {{ isEdit ? 'Update' : 'Create' }}
+  </button>
+</mat-dialog-actions>
